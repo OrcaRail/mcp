@@ -22,7 +22,10 @@ export const subscriptionTools: ToolDefinition[] = [
       'all of amount + currency + token_id + network_id + interval. token_id and network_id are ' +
       'UUIDs from the OrcaRail Networks and Tokens reference; no tool in this server lists them. ' +
       'collection_method send_payment_link creates a payment link each cycle (optionally emailed); ' +
-      'auto_charge charges automatically. Returns the subscription object.',
+      'auto_charge charges the payer from an approval. When the organization settles a chain ' +
+      'non-custodially, auto_charge needs a SubscriptionHub on the network (else the API answers ' +
+      'AUTO_CHARGE_UNAVAILABLE and the subscription renews by payment link): the payer approves the ' +
+      'hub, and the merchant sends the due charges from the dashboard. Returns the subscription object.',
     requiresAuth: true,
     inputSchema: z.object({
       description: z.string(),
@@ -57,7 +60,10 @@ export const subscriptionTools: ToolDefinition[] = [
   },
   {
     name: 'subscriptions.retrieve',
-    description: 'Retrieve a subscription by ID',
+    description:
+      'Retrieve a subscription by ID. auto_charge.spender_type is hub when the payer approved the ' +
+      'non-custodial SubscriptionHub (auto_charge.hub_subscription_id is its on-chain id) or ' +
+      'legacy_wallet; auto_charge_available is false when a new auto-charge is not offered.',
     requiresAuth: true,
     inputSchema: z.object({
       id: pathId.describe('Subscription ID'),

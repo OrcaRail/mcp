@@ -41,7 +41,7 @@ export const paymentIntentTools: ToolDefinition[] = [
     description:
       'Retrieve a Payment Intent by ID. The result says how the payment settles: ' +
       'non_custodial (true when OrcaRail holds no key for the receiving address) and ' +
-      'settlement { type: evm_receiver | btc_xpub | solana_direct | legacy, address, tx_hash }, ' +
+      'settlement { type: evm_receiver | evm_hub | btc_xpub | solana_direct | legacy, address, tx_hash }, ' +
       'also on latest_transaction. An evm_receiver payment waits in its receiver contract until ' +
       'the merchant claims it in the dashboard; tx_hash is set once it is settled.',
     requiresAuth: true,
