@@ -266,3 +266,29 @@ describe('tool call', () => {
     expect(headers.Authorization).toBeUndefined();
   });
 });
+
+describe('settlement fields (non-custodial)', () => {
+  it('payment_intents.retrieve returns non_custodial and settlement as the API sends them', async () => {
+    const { tools, ctx } = createServer({
+      apiKey: 'ak_test_1',
+      apiSecret: 'sk_test_1',
+      tools: new Set(['payment_intents.retrieve']),
+    });
+    const intent = {
+      id: 'pi_nc',
+      non_custodial: true,
+      settlement: { type: 'evm_receiver', address: '0xreceiver', tx_hash: null },
+      latest_transaction: {
+        id: 'pt_1',
+        non_custodial: true,
+        settlement: { type: 'evm_receiver', address: '0xreceiver', tx_hash: null },
+      },
+    };
+    vi.spyOn(ctx.client!.paymentIntents, 'retrieve').mockResolvedValue(intent as never);
+
+    const tool = tools.find((t) => t.name === 'payment_intents.retrieve')!;
+    await expect(tool.handler({ id: 'pi_nc' }, ctx)).resolves.toEqual(intent);
+    expect(tool.description).toMatch(/settlement/);
+  });
+});
+
