@@ -6,7 +6,9 @@ import { publicGet, publicPost } from '../public-api';
 export const payTools: ToolDefinition[] = [
   {
     name: 'pay.get_by_slug',
-    description: 'Get pay / payment intent details by hosted pay slug',
+    description:
+      'Get pay / payment intent details by hosted pay slug. Solana payments straight to the merchant ' +
+      'carry solana_pay with the Solana Pay transaction request URL.',
     requiresAuth: false,
     inputSchema: z.object({
       slug: pathId.describe('Pay slug from the payment link URL'),
@@ -32,11 +34,7 @@ export const payTools: ToolDefinition[] = [
       if (ctx.client) {
         return ctx.client.pay.cancel(String(args.slug));
       }
-      return publicPost(
-        ctx.apiBase,
-        `pay/${encodeURIComponent(String(args.slug))}/cancel`,
-        {}
-      );
+      return publicPost(ctx.apiBase, `pay/${encodeURIComponent(String(args.slug))}/cancel`, {});
     },
   },
 ];

@@ -43,7 +43,10 @@ export const paymentIntentTools: ToolDefinition[] = [
       'non_custodial (true when OrcaRail holds no key for the receiving address) and ' +
       'settlement { type: evm_receiver | evm_hub | btc_xpub | solana_direct | legacy, address, tx_hash }, ' +
       'also on latest_transaction. An evm_receiver payment waits in its receiver contract until ' +
-      'the merchant claims it in the dashboard; tx_hash is set once it is settled.',
+      'the merchant claims it in the dashboard; tx_hash is set once it is settled. ' +
+      'A solana_direct payment also has solana_pay { recipient, reference, transaction_request_url }: ' +
+      'the payer pays with a Solana wallet through Solana Pay (QR: solana: + the URL-encoded URL); ' +
+      'the reference is never an address to send to.',
     requiresAuth: true,
     inputSchema: z.object({
       id: pathId.describe('Payment Intent ID'),
@@ -148,9 +151,7 @@ export const paymentIntentTools: ToolDefinition[] = [
       );
       const body = await res.json().catch(() => null);
       if (!res.ok) {
-        throw new Error(
-          `Simulate failed (${res.status}): ${JSON.stringify(body)}`
-        );
+        throw new Error(`Simulate failed (${res.status}): ${JSON.stringify(body)}`);
       }
       return body;
     },
