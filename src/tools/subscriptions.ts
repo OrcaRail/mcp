@@ -62,8 +62,9 @@ export const subscriptionTools: ToolDefinition[] = [
     name: 'subscriptions.retrieve',
     description:
       'Retrieve a subscription by ID. auto_charge.spender_type is hub when the payer approved the ' +
-      'non-custodial SubscriptionHub (auto_charge.hub_subscription_id is its on-chain id) or ' +
-      'legacy_wallet; auto_charge_available is false when a new auto-charge is not offered.',
+      'non-custodial SubscriptionHub (auto_charge.hub_subscription_id is its on-chain id); ' +
+      'legacy_wallet is deprecated and no longer returned. auto_charge_available is false when ' +
+      'a new auto-charge is not offered.',
     requiresAuth: true,
     inputSchema: z.object({
       id: pathId.describe('Subscription ID'),
